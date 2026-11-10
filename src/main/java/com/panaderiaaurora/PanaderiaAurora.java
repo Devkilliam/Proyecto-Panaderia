@@ -1,5 +1,11 @@
 package com.panaderiaaurora;
 
+import com.panaderiaaurora.dao.DetallePedidoDAO;
+import com.panaderiaaurora.controlador.DetallePedidoControlador;
+import com.panaderiaaurora.vista.DetallePedidoVista;
+import com.panaderiaaurora.dao.RecetaIngredienteDAO;
+import com.panaderiaaurora.controlador.RecetaIngredienteControlador;
+import com.panaderiaaurora.vista.RecetaIngredienteVista;
 import com.panaderiaaurora.dao.RecetaDAO;
 import com.panaderiaaurora.controlador.RecetaControlador;
 import com.panaderiaaurora.vista.RecetaVista;
@@ -134,6 +140,8 @@ public class PanaderiaAurora extends JFrame {
         principal.setBackground(FONDO);
         principal.add(construirMenu(), BorderLayout.WEST);
 
+        contenido.add(construirDetallePedidos(), "detallePedidos");
+        contenido.add(construirRecetaIngredientes(), "recetaIngredientes");
         contenido.add(construirInicio(), "inicio");
         contenido.add(construirCategorias(), "categorias");
         contenido.add(construirProductos(), "productos");
@@ -149,6 +157,24 @@ public class PanaderiaAurora extends JFrame {
         principal.add(contenido, BorderLayout.CENTER);
         setContentPane(principal);
         tarjetas.show(contenido, "inicio");
+    }
+
+    private JPanel construirDetallePedidos() {
+
+        DetallePedidoVista vista = new DetallePedidoVista();
+
+        DetallePedidoDAO dao = new DetallePedidoDAO(conexion);
+
+        new DetallePedidoControlador(dao, vista);
+
+        return vista;
+    }
+
+    private JPanel construirRecetaIngredientes() {
+        RecetaIngredienteVista vista = new RecetaIngredienteVista();
+        RecetaIngredienteDAO dao = new RecetaIngredienteDAO(conexion);
+        new RecetaIngredienteControlador(dao, vista);
+        return vista;
     }
 
     private JPanel construirVentas() {
@@ -213,10 +239,14 @@ public class PanaderiaAurora extends JFrame {
             "Ventas",
             "Producción",
             "Inventario",
-            "Recetas"
+            "Recetas",
+            "Receta-Ingrediente",
+            "Detalle de Pedido"
         }) {
 
             if (titulo.equals("Productos")
+                    || titulo.equals("Detalle de Pedido")
+                    || titulo.equals("Receta-Ingrediente")
                     || titulo.equals("Recetas")
                     || titulo.equals("Inventario")
                     || titulo.equals("Producción")
@@ -231,6 +261,10 @@ public class PanaderiaAurora extends JFrame {
 
                 if (titulo.equals("Productos")) {
                     tarjeta = "productos";
+                } else if (titulo.equals("Detalle de Pedido")) {
+                    tarjeta = "detallePedidos";
+                } else if (titulo.equals("Receta-Ingrediente")) {
+                    tarjeta = "recetaIngredientes";
                 } else if (titulo.equals("Ingredientes")) {
                     tarjeta = "ingredientes";
                 } else if (titulo.equals("Proveedores")) {
