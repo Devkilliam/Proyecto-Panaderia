@@ -1,5 +1,8 @@
 package com.panaderiaaurora;
 
+import com.panaderiaaurora.dao.EmpleadoDAO;
+import com.panaderiaaurora.controlador.EmpleadoControlador;
+import com.panaderiaaurora.vista.EmpleadoVista;
 import com.panaderiaaurora.dao.DetallePedidoDAO;
 import com.panaderiaaurora.controlador.DetallePedidoControlador;
 import com.panaderiaaurora.vista.DetallePedidoVista;
@@ -148,6 +151,7 @@ public class PanaderiaAurora extends JFrame {
         contenido.add(construirIngredientes(), "ingredientes");
         contenido.add(construirProveedores(), "proveedores");
         contenido.add(construirClientes(), "clientes");
+        contenido.add(construirEmpleados(), "empleados");
         contenido.add(construirPedidos(), "pedidos");
         contenido.add(construirVentas(), "ventas");
         contenido.add(construirProduccion(), "produccion");
@@ -234,6 +238,7 @@ public class PanaderiaAurora extends JFrame {
             "Productos",
             "Ingredientes",
             "Clientes",
+            "Empleados",
             "Proveedores",
             "Pedidos",
             "Ventas",
@@ -253,6 +258,7 @@ public class PanaderiaAurora extends JFrame {
                     || titulo.equals("Ingredientes")
                     || titulo.equals("Proveedores")
                     || titulo.equals("Clientes")
+                    || titulo.equals("Empleados")
                     || titulo.equals("Pedidos")
                     || titulo.equals("Ventas")) {
                 JButton modulo = boton(titulo, false);
@@ -271,6 +277,8 @@ public class PanaderiaAurora extends JFrame {
                     tarjeta = "proveedores";
                 } else if (titulo.equals("Clientes")) {
                     tarjeta = "clientes";
+                } else if (titulo.equals("Empleados")) {
+                    tarjeta = "empleados";
                 } else if (titulo.equals("Pedidos")) {
                     tarjeta = "pedidos";
                 } else if (titulo.equals("Producción")) {
@@ -426,6 +434,13 @@ public class PanaderiaAurora extends JFrame {
         ClienteVista vista = new ClienteVista();
         ClienteDAO dao = new ClienteDAO(conexion);
         new ClienteControlador(dao, vista);
+        return vista;
+    }
+
+    private JPanel construirEmpleados() {
+        EmpleadoVista vista = new EmpleadoVista();
+        EmpleadoDAO dao = new EmpleadoDAO(conexion);
+        new EmpleadoControlador(dao, vista);
         return vista;
     }
 
